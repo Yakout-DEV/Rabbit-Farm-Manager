@@ -1,1 +1,88 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245b43"><meta name="description" content="إدارة مزرعة الأرانب"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>مزرعة الأرانب</title></head><body><div class="layout"><aside class="sidebar"><div class="brand"><span class="logo">🐇</span><div><b>مزرعة الأرانب</b><small>إدارة القطيع والإنتاج</small></div></div><nav id="nav"><button data-page="dashboard" class="active">▦ <span>الرئيسية</span></button><button data-page="animals">🐇 <span>القطيع</span></button><button data-page="production">♡ <span>الإنتاج</span></button><button data-page="feed">🌾 <span>العلف</span></button><button data-page="health">✚ <span>الصحة</span></button><button data-page="housing">⌂ <span>العنابر والأقفاص</span></button><button data-page="finance">ج.م <span>الحسابات</span></button><button data-page="reports">▤ <span>التقارير</span></button><button data-page="settings">⚙ <span>الإعدادات</span></button></nav><div class="sidebar-bottom"><span class="dot"></span> يعمل محليًا بدون إنترنت</div></aside><main><header class="header"><div><small>نظام إدارة المزرعة</small><h1 id="title">الرئيسية</h1></div><div class="header-actions"><span id="today"></span><button class="icon" onclick="backup()" title="نسخة احتياطية">⬇</button></div></header><div id="content"></div></main></div><div id="mobile-nav"></div><div id="modal"></div><div id="toast"></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#245b43">
+    <meta name="description" content="إدارة مزرعة الأرانب">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="modern.css">
+    <title>مزرعة الأرانب</title>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand"><span class="logo" aria-hidden="true">🐇</span>
+                <div><b>مزرعة الأرانب</b><small>إدارة القطيع والإنتاج</small></div>
+            </div>
+            <nav id="nav" aria-label="التنقل الرئيسي">
+                <div class="nav-section">
+                    <span class="nav-section-title">نظرة عامة</span>
+                    <button data-page="dashboard" class="active"><span class="nav-icon">▦</span><span>الرئيسية</span></button>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">القطيع</span>
+                    <button data-page="animals"><span class="nav-icon">🐇</span><span>الأرانب</span></button>
+                    <button data-page="animals" data-filter="mother"><span class="nav-icon">♀</span><span>الأمهات</span></button>
+                    <button data-page="animals" data-filter="male"><span class="nav-icon">♂</span><span>الذكور</span></button>
+                    <button data-page="animals" data-filter="rabbit"><span class="nav-icon">🐣</span><span>الصغار</span></button>
+                    <button data-page="animals" data-filter="inactive"><span class="nav-icon">◌</span><span>النفوق والاستبعاد</span></button>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">الإنتاج والمهام</span>
+                    <button data-page="production" data-scroll="birth"><span class="nav-icon">🐣</span><span>الإنتاج والولادات</span></button>
+                    <button data-page="production" data-scroll="mating"><span class="nav-icon">♡</span><span>التلقيح والجس</span></button>
+                    <button data-page="production" data-scroll="notification"><span class="nav-icon">🍼</span><span>الفطام</span></button>
+                    <button data-page="production" data-scroll="notification"><span class="nav-icon">🔔</span><span>المهام والتنبيهات</span></button>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">المزرعة</span>
+                    <button data-page="housing" data-scroll="cages"><span class="nav-icon">⌂</span><span>الأقفاص والعيون</span></button>
+                    <button data-page="housing" data-scroll="sheds"><span class="nav-icon">▥</span><span>العنابر</span></button>
+                    <button data-page="feed"><span class="nav-icon">🌾</span><span>الأعلاف والمخزون</span></button>
+                    <button data-page="health"><span class="nav-icon">✚</span><span>التحصينات والعلاجات</span></button>
+                    <button data-page="housing" data-scroll="weight"><span class="nav-icon">⚖</span><span>الأوزان</span></button>
+                    <button data-page="finance"><span class="nav-icon">ج.م</span><span>الحسابات</span></button>
+                    <button data-page="reports"><span class="nav-icon">▤</span><span>التقارير والإحصائيات</span></button>
+                    <button data-page="settings"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
+                </div>
+            </nav>
+            <div class="sidebar-bottom"><span class="dot"></span> يعمل محليًا بدون إنترنت</div>
+        </aside>
+        <main>
+            <header class="header">
+                <div class="header-title"><small>نظام إدارة المزرعة</small>
+                    <h1 id="title">الرئيسية</h1>
+                </div>
+                <button id="mobileMenuButton" class="icon mobile-menu-button" type="button"
+                    aria-label="فتح القائمة" aria-expanded="false">☰</button>
+                <div class="header-actions">
+                    <div class="topbar-search">
+                        <span aria-hidden="true">⌕</span>
+                        <input id="globalSearch" type="search" placeholder="بحث في الأرانب والتلقيح والولادات..."
+                            aria-label="بحث عام">
+                        <div id="globalSearchResults" class="search-results" hidden></div>
+                    </div>
+                    <span id="today"></span>
+                    <button class="icon" type="button" onclick="go('production')" title="التنبيهات"
+                        aria-label="التنبيهات">🔔<b id="notificationCount" class="notification-count" hidden>0</b></button>
+                    <button class="icon" type="button" onclick="backup()" title="نسخة احتياطية"
+                        aria-label="تنزيل نسخة احتياطية">⬇</button>
+                    <button class="icon" type="button" onclick="go('settings')" title="الإعدادات"
+                        aria-label="الإعدادات">⚙</button>
+                </div>
+            </header>
+            <div id="content"></div>
+        </main>
+    </div>
+    <div id="mobile-nav"></div>
+    <div id="modal"></div>
+    <div id="toast"></div>
+    <script src="app.js"></script>
+    <script src="enhancements.js"></script>
+    <script src="modern.js"></script>
+</body>
+
+</html>
